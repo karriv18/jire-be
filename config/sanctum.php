@@ -3,7 +3,7 @@
 use Laravel\Sanctum\Sanctum;
 
 return [
-
+    'personal_access_token_model' => App\Models\ExpiringAccessToken::class,
     /*
     |--------------------------------------------------------------------------
     | Stateful Domains
@@ -49,6 +49,7 @@ return [
 
     'expiration' => null,
 
+    
     /*
     |--------------------------------------------------------------------------
     | Token Prefix

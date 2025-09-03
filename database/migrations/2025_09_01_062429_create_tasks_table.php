@@ -16,8 +16,10 @@ return new class extends Migration {
             $table->string('description');
             $table->string('status');
             $table->string('user_type');
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('employee_id');
             $table->timestamps();
+            
+            $table->foreign('employee_id')->references('id')->on('employee')->onDelete('cascade');//nullable()->constrained()->onDelete('cascade');
         });
     }
 

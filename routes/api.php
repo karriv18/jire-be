@@ -1,27 +1,20 @@
 <?php
 
+use App\Http\Controllers\TaskController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
-// Route::post("/register", function(){ 
-//     return response()->json("Hi"); //{["Hi"]};
-// });
 Route::prefix('auth')->group(function () {
     Route::post('/login', [EmployeeController::class, 'login']);
+    Route::post('/signup', [EmployeeController::class, 'store']);
 });
 
-Route::prefix('employee')->group(function () {
-    Route::get("/index", [EmployeeController::class, 'index']);
-    Route::post("/register", [EmployeeController::class, 'store']);
+Route::middleware('auth:sanctum')->prefix('employee')->group(function () {
+    Route::get('/index', [EmployeeController::class, 'index']);
 });
 
-// {
-//     "name": "karl",
-//     "email": "karlkarl@gmail.com", 
-//     "password": "passingpassing", 
-//     "position": "Developer"
-// }
+Route::middleware('auth:sanctum')->prefix('tasks')->group(function () {
+    Route::get('/', [TaskController::class, 'index']);
+    Route::post('/create', [TaskController::class, 'store']);
+});

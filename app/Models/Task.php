@@ -10,15 +10,9 @@ class Task extends Model
     //
     protected $table = 'tasks'; 
 
-    protected $fillable = [
-        'description',
-        'name',
-        'status', 
-        'user_type',
-        'user_id'
-    ];
+    protected $fillable = ['name','description','status', 'user_type','employee_id'];
 
-    public function user(){ 
-        return $this->belongsTo(Employee::class);
-    }
+    // public function user(){ 
+    //     return $this->belongsTo(Employee::class);
+    // }
 }
