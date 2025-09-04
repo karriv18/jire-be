@@ -17,4 +17,6 @@ Route::middleware('auth:sanctum')->prefix('employee')->group(function () {
 Route::middleware('auth:sanctum')->prefix('tasks')->group(function () {
     Route::get('/', [TaskController::class, 'index']);
     Route::post('/create', [TaskController::class, 'store']);
+    Route::get('/getTaskAllByEmployeeId/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
+    Route::post('/updateStatus', [TaskController::class, 'statusChange']);
 });

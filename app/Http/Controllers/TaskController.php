@@ -21,17 +21,22 @@ class TaskController extends Controller
         return response()->json($task, 201);
     }
 
-    public function statusChange(Request $request, $id)
+    public function statusChange(Request $request)
     {
-        $task = Task::find($id);
+        $task = Task::find($request->id);
         
         $task->status = $request->status;
 
         $task->save();
+
+        return response()->json(['task' => $task], 200);
     }
 
-    public function getTaskById(Request $request, $id)
+    public function getTaskAllByEmployeeId(Request $request, $id)
     {
+        $tasks = Task::where('employee_id', '=', $id)
+            ->get(); 
 
+        return response()->json(['tasks' => $tasks], 200);
     }
 }
