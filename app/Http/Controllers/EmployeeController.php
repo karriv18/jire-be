@@ -49,6 +49,6 @@ class EmployeeController extends Controller
 
         $token = $results->createToken('token')->plainTextToken;
 
-        return response()->json([$data, 'token' => $token], 200);
+        return response()->json([$results, 'token' => $token], 200);
     }
 }
