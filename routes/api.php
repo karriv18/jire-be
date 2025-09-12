@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
     Route::post('/login', [EmployeeController::class, 'login']);
     Route::post('/signup', [EmployeeController::class, 'store']);
+    Route::post('/refresh', [EmployeeController::class, 'refresh']);
 });
 
 Route::middleware('auth:sanctum')->prefix('employee')->group(function () {

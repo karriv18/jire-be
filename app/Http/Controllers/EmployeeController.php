@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
-use Exception;
 use Illuminate\Http\Request;
-use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Tymon\JWTAuth\Facades\JWTAuth;
+use Tymon\JWTAuth\Exceptions\JWTException;
+
 class EmployeeController extends Controller
 {
     public function index()
@@ -25,6 +27,8 @@ class EmployeeController extends Controller
             ],
         );
 
+        $validated['password'] = bcrypt($validated['password']);
+
         $employee = Employee::create($validated);
 
         return response()->json($employee, 201);
@@ -39,16 +43,36 @@ class EmployeeController extends Controller
             ],
             [
                 'email.required' => 'Email is required',
-                'password.required' => 'Passowrd is required'
+                'password.required' => 'Password is required'
             ]
         );
 
-        $results = Employee::where('email', '=', $request['email'])
-            ->where('password', '=', $request['password'])
-            ->get()->first();
+        if (! $token = Auth::guard('api')->attempt($data)){ 
+            return response()->json(['error' => 'Invalid Credentials'], 401);
+        }
 
-        $token = $results->createToken('token')->plainTextToken;
+        return $this->responseWithToken($token);
+    }
 
-        return response()->json([$results, 'token' => $token], 200);
+    protected function responseWithToken($token)
+    {
+        return response()->json([
+            'access_token' => $token, 
+            'token_type' => 'bearer', 
+            'expires_in' => Auth::guard('api')->factory()->getTTL() * 60,
+        ]);
+    }
+
+    public function refresh()
+    { 
+        $newToken = null;
+        try { 
+            $newToken = auth()->refresh();
+        }
+        catch(JWTException $e){ 
+            return response()->json(['error' => 'Refresh token expired'], 401); 
+        }
+
+        return $this->responseWithToken($newToken);
     }
 }

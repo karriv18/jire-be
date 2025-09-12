@@ -42,7 +42,11 @@ return [
         ],
         'employees' => [ 
             'driver' => 'session', 
-            'provder' => 'employees'
+            'provider' => 'employees'
+        ], 
+        'api' => [
+            'driver' => 'jwt', 
+            'provider' => 'employees'
         ]
     ],
 
