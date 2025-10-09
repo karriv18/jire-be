@@ -47,30 +47,36 @@ class EmployeeController extends Controller
             ]
         );
 
-        if (! $token = Auth::guard('api')->attempt($data)){ 
+        if (!$token = Auth::guard('api')->attempt($data)) {
             return response()->json(['error' => 'Invalid Credentials'], 401);
         }
 
         return $this->responseWithToken($token);
     }
 
+    public function getUserById(Request $request, $id)
+    {
+        $employee = Employee::where('id', $id);
+
+        return $employee;
+    }
+
     protected function responseWithToken($token)
     {
         return response()->json([
-            'access_token' => $token, 
-            'token_type' => 'bearer', 
+            'access_token' => $token,
+            'token_type' => 'bearer',
             'expires_in' => Auth::guard('api')->factory()->getTTL() * 60,
         ]);
     }
 
     public function refresh()
-    { 
+    {
         $newToken = null;
-        try { 
+        try {
             $newToken = auth()->refresh();
-        }
-        catch(JWTException $e){ 
-            return response()->json(['error' => 'Refresh token expired'], 401); 
+        } catch (JWTException $e) {
+            return response()->json(['error' => 'Refresh token expired'], 401);
         }
 
         return $this->responseWithToken($newToken);
