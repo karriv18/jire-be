@@ -3,16 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
-
+use Symfony\Component\HttpFoundation\Response;
 class EmployeeController extends Controller
 {
     public function index()
     {
-        $employee = Employee::all();
+        $employee = User::all();
         return response()->json($employee, 201);
     }
 
@@ -22,42 +24,56 @@ class EmployeeController extends Controller
             [
                 'name' => 'required|string|max:255',
                 'email' => 'required|string',
-                'position' => 'required|string',
                 'password' => 'required'
             ],
         );
 
         $validated['password'] = bcrypt($validated['password']);
 
-        $employee = Employee::create($validated);
+        $employee = User::create($validated);
 
         return response()->json($employee, 201);
     }
 
     public function login(Request $request)
     {
-        $data = $request->validate(
-            [
-                'email' => 'required',
-                'password' => 'required'
-            ],
-            [
-                'email.required' => 'Email is required',
-                'password.required' => 'Password is required'
-            ]
-        );
-
-        if (!$token = Auth::guard('api')->attempt($data)) {
-            return response()->json(['error' => 'Invalid Credentials'], 401);
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return response([ 
+                'message' => 'Invalid Credentials',
+            ], Response::HTTP_UNAUTHORIZED);
         }
 
-        return $this->responseWithToken($token);
+        $user = Auth::user(); 
+
+        $token = $user->createToken('token')->plainTextToken;
+
+        $cookie = cookie('jwt', $token, 60 * 24);
+
+        return response([ 
+            'message' => 'Success'
+        ])->withCookie($cookie);
+        
+        // $data = $request->validate(
+        //     [
+        //         'email' => 'required',
+        //         'password' => 'required'
+        //     ],
+        //     [
+        //         'email.required' => 'Email is required',
+        //         'password.required' => 'Password is required'
+        //     ]
+        // );
+
+        // if (!$token = Auth::guard('api')->attempt($data)) {
+        //     return response()->json(['error' => 'Invalid Credentials'], 401);
+        // }
+
+        // return $this->responseWithToken($token);
     }
 
     public function getUserById(Request $request, $id)
     {
-        $employee = Employee::where('id', $id);
-
+        $employee = Employee::where('id', '=', $id)->get();
         return $employee;
     }
 
@@ -66,7 +82,7 @@ class EmployeeController extends Controller
         return response()->json([
             'access_token' => $token,
             'token_type' => 'bearer',
-            'expires_in' => Auth::guard('api')->factory()->getTTL() * 60,
+            'expires_in' => auth('api')->factory()->getTTL() * 6000,
         ]);
     }
 
@@ -74,7 +90,7 @@ class EmployeeController extends Controller
     {
         $newToken = null;
         try {
-            $newToken = auth()->refresh();
+            $newToken = JWTAuth::parseToken()->refresh();
         } catch (JWTException $e) {
             return response()->json(['error' => 'Refresh token expired'], 401);
         }
