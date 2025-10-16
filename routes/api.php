@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\EmployeeController;
@@ -21,4 +22,15 @@ Route::prefix('tasks')->group(function () {
     Route::post('/create', [TaskController::class, 'store']);
     Route::get('/getTaskAllByEmployeeId/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
     Route::post('/updateStatus', [TaskController::class, 'statusChange']);
+});
+
+Route::prefix('project')->group(function () {
+    Route::get('/', [ProjectController::class, 'index']);
+    Route::post('/addProject', [ProjectController::class, 'store']);
+    Route::get('/getProject/{id}', [ProjectController::class, 'getProjectById']);
+    Route::put('/updateProject', [ProjectController::class, 'updateProject']);
+});
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [EmployeeController::class, 'user'])->name('user');
 });
