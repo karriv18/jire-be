@@ -21,6 +21,7 @@ class ProjectController extends Controller
             'description' => 'required|string',
             'status' => 'required|string|max:225',
             'title' => 'required|string|max:225',
+            'is_active' => 'boolean'
         ]);
 
         $project = Project::create($validated);
@@ -35,9 +36,9 @@ class ProjectController extends Controller
         return response()->json($project, 201);
     }
 
-    public function statusChange(Request $request)
+    public function statusChange(Request $request, $id)
     {
-        $project = Project::find($request->id);
+        $project = Project::find($id);
 
         $project->is_active = $request->is_active;
 

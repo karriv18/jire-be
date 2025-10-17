@@ -28,7 +28,8 @@ Route::prefix('project')->group(function () {
     Route::get('/', [ProjectController::class, 'index']);
     Route::post('/addProject', [ProjectController::class, 'store']);
     Route::get('/getProject/{id}', [ProjectController::class, 'getProjectById']);
-    Route::put('/updateProject', [ProjectController::class, 'updateProject']);
+    Route::put('/status/', [ProjectController::class, 'statusChange']);
+    Route::put('/updateProject/{id}', [ProjectController::class, 'updateProject']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
