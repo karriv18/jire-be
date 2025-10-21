@@ -50,7 +50,8 @@ class EmployeeController extends Controller
         $cookie = cookie('jwt', $token, 60 * 24);
 
         return response([ 
-            'message' => $token
+            'token' => $token, 
+            'employee_id' => $user->id, 
         ])->withCookie($cookie);
         
         // $data = $request->validate(

@@ -19,7 +19,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('employee_id');
             $table->timestamps();
             
-            $table->foreign('employee_id')->references('id')->on('employee')->onDelete('cascade');//nullable()->constrained()->onDelete('cascade');
+            $table->foreign('employee_id')->references('id')->on('users')->onDelete('cascade');//nullable()->constrained()->onDelete('cascade');
         });
     }
 

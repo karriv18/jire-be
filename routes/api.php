@@ -22,6 +22,7 @@ Route::prefix('tasks')->group(function () {
     Route::post('/create', [TaskController::class, 'store']);
     Route::get('/getTaskAllByEmployeeId/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
     Route::post('/updateStatus', [TaskController::class, 'statusChange']);
+    Route::post('/updateTask/{id}', [TaskController::class, 'updateTask']);
 });
 
 Route::prefix('project')->group(function () {

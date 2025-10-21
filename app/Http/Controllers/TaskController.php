@@ -24,7 +24,7 @@ class TaskController extends Controller
     public function statusChange(Request $request)
     {
         $task = Task::find($request->id);
-        
+
         $task->status = $request->status;
 
         $task->save();
@@ -35,8 +35,28 @@ class TaskController extends Controller
     public function getTaskAllByEmployeeId(Request $request, $id)
     {
         $tasks = Task::where('employee_id', '=', $id)
-            ->get(); 
+            ->get();
 
         return response()->json(['tasks' => $tasks], 200);
+    }
+
+    public function updateTask(Request $request, $id)
+    {
+        $task = Task::findOrFail($id);
+
+        $validated = $request->validate([
+            'description' => 'string',
+            'name' => 'required|string|max:255',
+            'status' => 'required|string|max:255',
+            'story_points' => 'required',
+            'employee_id' => 'required',
+            'user_type' => 'required|string',
+            'title' => 'required|string|max:255',
+            'comments' => 'string'
+        ]);
+
+        $task->update($validated);
+
+        return response()->json(['task' => $task], 200);
     }
 }
