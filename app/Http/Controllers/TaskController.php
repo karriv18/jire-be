@@ -48,14 +48,21 @@ class TaskController extends Controller
             'description' => 'string',
             'name' => 'required|string|max:255',
             'status' => 'required|string|max:255',
-            'story_points' => 'required',
-            'employee_id' => 'required',
+            'story_points' => 'required|integer',
+            'employee_id' => 'required|integer',
             'user_type' => 'required|string',
             'title' => 'required|string|max:255',
-            'comments' => 'string'
+            'comments' => 'nullable|string'
         ]);
-
+        
         $task->update($validated);
+
+        return response()->json(['task' => $task], 200);
+    }
+
+    public function getTaskById(Request $request, $id)
+    {
+        $task = Task::findOrFail($id);
 
         return response()->json(['task' => $task], 200);
     }
