@@ -21,6 +21,7 @@ Route::prefix('sprint')->group(function () {
     Route::get('/', [SprintController::class, 'index']);
     Route::post('/addSprint', [SprintController::class, 'store']);
     Route::get('/getSprintById/{id}', [SprintController::class, 'getSprintById']);
+    Route::put('/updateSprint/{id}', [SprintController::class, 'updateSprint']);
 });
 
 Route::prefix('tasks')->group(function () {

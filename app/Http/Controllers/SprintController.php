@@ -50,7 +50,7 @@ class SprintController extends Controller
         return response()->json(['sprint' => $sprint], 200);
     }
 
-    public function updateSpring(Request $request, $id)
+    public function updateSprint(Request $request, $id)
     {
         $sprint = Sprint::findOrFail($id);
 
