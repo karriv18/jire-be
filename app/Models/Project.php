@@ -9,6 +9,6 @@ class Project extends Model
     //
     protected $table = 'project';
 
-    protected $fillable = ['name', 'status', 'description', 'title', 'is_active'];
+    protected $fillable = ['name', 'status', 'description', 'title', 'is_active', 'start_date', 'expiration_date'];
 
 }

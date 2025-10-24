@@ -21,7 +21,9 @@ class ProjectController extends Controller
             'description' => 'required|string',
             'status' => 'required|string|max:225',
             'title' => 'required|string|max:225',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'start_date' => 'required|date',
+            'expiration_date' => 'required|date'
         ]);
 
         $project = Project::create($validated);
