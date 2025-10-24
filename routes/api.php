@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,10 @@ Route::prefix('employee')->group(function () {
     Route::get('/getUserById/{id}', [EmployeeController::class, 'getUserById']);
 });
 
+Route::prefix('sprint')->group(function () {
+
+    Route::post('/addSprint', [SprintController::class, 'store']);
+});
 Route::prefix('tasks')->group(function () {
     Route::get('/', [TaskController::class, 'index']);
     Route::post('/create', [TaskController::class, 'store']);
