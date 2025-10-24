@@ -11,7 +11,7 @@ class SprintController extends Controller
     public function index()
     {
         $sprints = Sprint::all();
-        
+
         return response()->json($sprints, 200);
     }
 
@@ -30,5 +30,34 @@ class SprintController extends Controller
 
         $sprint = Sprint::create($validated);
         return response()->json($sprint, 201);
+    }
+
+    public function getSprintById(Request $request, $id)
+    {
+        $sprint = Sprint::where('id', '=', $id)->get();
+
+        return response()->json($sprint, 201);
+    }
+
+    public function statusChange(Request $request, $id)
+    {
+        $sprint = Sprint::find($id);
+
+        $sprint->is_active = $request->is_active;
+
+        $sprint->save();
+
+        return response()->json(['sprint' => $sprint], 200);
+    }
+
+    public function updateSpring(Request $request, $id)
+    {
+        $sprint = Sprint::findOrFail($id);
+
+        $sprint->fill($request->all());
+
+        $sprint->save();
+
+        return response()->json(['sprint' => $sprint], 200);
     }
 }

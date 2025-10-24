@@ -14,6 +14,7 @@ class ProjectController extends Controller
 
         return response()->json($projects, 200);
     }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -33,7 +34,7 @@ class ProjectController extends Controller
 
     public function getProjectById(Request $request, $id)
     {
-        $project = Project::where('id', '=', $id);
+        $project = Project::where('id', '=', $id)->get();
 
         return response()->json($project, 201);
     }
