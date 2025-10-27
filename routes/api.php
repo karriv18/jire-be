@@ -30,6 +30,7 @@ Route::prefix('tasks')->group(function () {
     Route::get('/getTaskAllByEmployeeId/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
     Route::post('/updateStatus', [TaskController::class, 'statusChange']);
     Route::put('/updateTask/{id}', [TaskController::class, 'updateTask']);
+    Route::get('/getTasksBySprint/{id}', [TaskController::class, 'getTaskBySprintId']);
 });
 
 Route::prefix('project')->group(function () {

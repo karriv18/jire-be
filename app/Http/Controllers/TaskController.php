@@ -54,7 +54,7 @@ class TaskController extends Controller
             'title' => 'required|string|max:255',
             'comments' => 'nullable|string'
         ]);
-        
+
         $task->update($validated);
 
         return response()->json(['task' => $task], 200);
@@ -65,5 +65,12 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
 
         return response()->json(['task' => $task], 200);
+    }
+
+    public function getTaskBySprintId(Request $request, $sprint_id)
+    {
+        $tasks = Task::where('sprint_id', '=' ,$sprint_id)->get();
+
+        return response()->json(['tasks' => $tasks], 200);
     }
 }
