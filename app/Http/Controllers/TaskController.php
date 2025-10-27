@@ -67,9 +67,11 @@ class TaskController extends Controller
         return response()->json(['task' => $task], 200);
     }
 
-    public function getTaskBySprintId(Request $request, $sprint_id)
+    public function getTaskBySprintId(Request $request)
     {
-        $tasks = Task::where('sprint_id', '=' ,$sprint_id)->get();
+        $tasks = Task::where('sprint_id', '=', $request->sprint_id)
+            ->where('employee_id', '=', $request->employee_id)
+            ->get();
 
         return response()->json(['tasks' => $tasks], 200);
     }

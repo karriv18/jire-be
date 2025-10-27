@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TaskController;
@@ -10,6 +11,10 @@ Route::prefix('auth')->group(function () {
     Route::post('/login', [EmployeeController::class, 'login'])->name('login');
     Route::post('/signup', [EmployeeController::class, 'store']);
     Route::post('/refresh', [EmployeeController::class, 'refresh']);
+});
+
+Route::prefix('dashboard')->group(function () {
+    Route::get('/index', [DashboardController::class, 'index']);
 });
 
 Route::prefix('employee')->group(function () {
@@ -29,8 +34,8 @@ Route::prefix('tasks')->group(function () {
     Route::post('/create', [TaskController::class, 'store']);
     Route::get('/getTaskAllByEmployeeId/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
     Route::post('/updateStatus', [TaskController::class, 'statusChange']);
+    Route::post('/getTasksBySprint/', [TaskController::class, 'getTaskBySprintId']);
     Route::put('/updateTask/{id}', [TaskController::class, 'updateTask']);
-    Route::get('/getTasksBySprint/{id}', [TaskController::class, 'getTaskBySprintId']);
 });
 
 Route::prefix('project')->group(function () {
