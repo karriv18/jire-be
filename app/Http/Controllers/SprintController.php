@@ -57,7 +57,7 @@ class SprintController extends Controller
         $sprint->fill($request->all());
 
         $sprint->save();
-
+        
         return response()->json(['sprint' => $sprint], 200);
     }
 }
