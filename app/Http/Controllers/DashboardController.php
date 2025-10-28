@@ -18,9 +18,18 @@ class DashboardController extends Controller
         $tasks = Task::count();
         $sprints = Sprint::count();
 
+        $todo = Project::where('status', '=', 'todo')->count();
+        $in_progress = Project::where('status', '=', 'in_progress')->count();
+        $done = Project::where('status', '=', 'done')->count();
+        
         return response()->json([
             'users' => $users,
-            'projects' => $projects,
+            'projects' => [
+                'totalProjects' => $projects,
+                'todo' => $todo,
+                'in_progress' => $in_progress, 
+                'done' => $done,
+            ],
             'tasks' => $tasks,
             'sprints' => $sprints
         ], 200);
