@@ -10,7 +10,7 @@ class ProjectController extends Controller
     //
     public function index()
     {
-        $projects = Project::all();
+        $projects = Project::where('is_active', true)->get();
 
         return response()->json($projects, 200);
     }

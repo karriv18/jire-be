@@ -10,7 +10,7 @@ class SprintController extends Controller
     //
     public function index()
     {
-        $sprints = Sprint::all();
+        $sprints = Sprint::where('is_active', true)->get();
 
         return response()->json($sprints, 200);
     }
@@ -57,7 +57,21 @@ class SprintController extends Controller
         $sprint->fill($request->all());
 
         $sprint->save();
-        
+
         return response()->json(['sprint' => $sprint], 200);
+    }
+
+    public function deactivateSprint(Request $request)
+    {
+        $sprint = Sprint::where('id', '=', $request->id)->first();
+
+        $validated = $request->validate([
+            'is_active' => 'boolean|required',
+        ]);
+
+        $sprint->is_active = $validated['is_active'];
+        $sprint->save();
+
+        return response()->json(['is_active' => $sprint], 200);
     }
 }

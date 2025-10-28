@@ -5,6 +5,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\TeamsController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -27,6 +28,7 @@ Route::prefix('sprint')->group(function () {
     Route::post('/addSprint', [SprintController::class, 'store']);
     Route::get('/getSprintById/{id}', [SprintController::class, 'getSprintById']);
     Route::put('/updateSprint/{id}', [SprintController::class, 'updateSprint']);
+    Route::post('/deactivateSprint', [SprintController::class, 'deactivateSprint']);
 });
 
 Route::prefix('tasks')->group(function () {
@@ -46,6 +48,12 @@ Route::prefix('project')->group(function () {
     Route::put('/updateProject/{id}', [ProjectController::class, 'updateProject']);
 });
 
+
+Route::prefix('team')->group(function () {
+    Route::get('/', [TeamsController::class, 'index']);
+    Route::post('/create', [TeamsController::class, 'store']);
+
+});
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [EmployeeController::class, 'user'])->name('user');
 });

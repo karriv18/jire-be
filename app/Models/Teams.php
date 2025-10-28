@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Teams extends Model
 {
     //
-    private $table = 'teams';
+    protected $table = 'teams';
 
     protected $fillable = ['name', 'description'];
     
