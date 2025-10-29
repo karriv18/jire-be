@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SprintController;
 use App\Http\Controllers\TaskController;
@@ -54,6 +55,12 @@ Route::prefix('team')->group(function () {
     Route::post('/create', [TeamsController::class, 'store']);
 
 });
+
+Route::prefix('notifications')->group(function () {
+    Route::get('/', [NotificationController::class, 'index']);
+    Route::get('/getNotification/{id}', [NotificationController::class, 'getNotification'])->name('getNotification');
+});
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [EmployeeController::class, 'user'])->name('user');
 });
