@@ -10,12 +10,35 @@ use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\DB;
+
 class EmployeeController extends Controller
 {
     public function index()
     {
-        $employee = User::all();
-        return response()->json($employee, 201);
+        // $employee = User::all();
+        $employee = DB::table('users')
+            ->leftJoin('positions', 'users.position_id', '=', 'positions.id')
+            ->leftJoin('teams', 'users.team_id', '=', 'teams.id')
+            ->select('users.*', 'teams.name as team_name', 'teams.id as team_id', 'positions.name as position_name', 'positions.id as position_id')
+            ->get()
+            ->map(function ($user) {
+                return [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'position' => [
+                        'id' => $user->position_id,
+                        'name' => $user->position_name
+                    ],
+                    'team' => [
+                        'id' => $user->team_id,
+                        'name' => $user->team_name
+                    ],
+                ];
+            });
+
+        return response()->json(['employee' => $employee], 201);
     }
 
     public function store(Request $request)
@@ -38,22 +61,22 @@ class EmployeeController extends Controller
     public function login(Request $request)
     {
         if (!Auth::attempt($request->only('email', 'password'))) {
-            return response([ 
+            return response([
                 'message' => 'Invalid Credentials',
             ], Response::HTTP_UNAUTHORIZED);
         }
 
-        $user = Auth::user(); 
+        $user = Auth::user();
 
         $token = $user->createToken('token')->plainTextToken;
 
         $cookie = cookie('jwt', $token, 60 * 24);
 
-        return response([ 
-            'token' => $token, 
-            'employee_id' => $user->id, 
+        return response([
+            'token' => $token,
+            'employee_id' => $user->id,
         ])->withCookie($cookie);
-        
+
         // $data = $request->validate(
         //     [
         //         'email' => 'required',
@@ -99,7 +122,15 @@ class EmployeeController extends Controller
         return $this->responseWithToken($newToken);
     }
 
-    public function user(){ 
+    public function user()
+    {
         return Auth::user();
+    }
+
+    public function fetchUsersByTeamId(Request $request, $id)
+    {
+        $users = User::where('team_id', '=', $id)->get();
+
+        return response()->json(['users' => $users], 200);
     }
 }
