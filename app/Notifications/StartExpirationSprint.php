@@ -24,7 +24,7 @@ class StartExpirationSprint extends Notification
     {
         //
         $this->project_id = $sprint->project_id;
-        $this->sprint_id = $sprint->sprint_id;
+        $this->sprint_id = $sprint->id;
         $this->date = $sprint->expiration_date;
     }
 
@@ -46,6 +46,7 @@ class StartExpirationSprint extends Notification
 
         return [
             'message' => 'Sprint has been expired today ' . $today . ' ' . $date,
+            'sprint_id' => $this->sprint_id,
         ];
     }
     /**
