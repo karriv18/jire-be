@@ -26,4 +26,15 @@ class NotificationController extends Controller
 
         return response()->json(['notifications' => $notifications, 'totalNotifications' => $total_notications], 200);
     }
+
+    public function markAsRead(Request $request)
+    {
+        $notification = Notifications::find($request->id);
+
+        $notification->read_at = $request->read_at;
+
+        $notification->save();
+
+        return response()->json(['notification' => $notification], 200);
+    }
 }

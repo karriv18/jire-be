@@ -14,8 +14,10 @@ class Notifications extends Model
         'type',
         'project_id',
         'team_id',
-        'sprint_id', 
+        'sprint_id',
         'date',
     ];
-
+    protected $casts = [
+        'id' => 'string',
+    ];
 }

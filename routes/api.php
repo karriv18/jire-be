@@ -59,6 +59,7 @@ Route::prefix('team')->group(function () {
 Route::prefix('notifications')->group(function () {
     Route::get('/', [NotificationController::class, 'index']);
     Route::get('/getNotification/{id}', [NotificationController::class, 'getNotification'])->name('getNotification');
+    Route::put('/markAsRead', [NotificationController::class, 'markAsRead']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
