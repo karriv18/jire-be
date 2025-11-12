@@ -59,3 +59,26 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# Project Setup
+
+### 1. Create the Database
+
+#### Make sure PostgreSQL (or MySQL) is installed and running.
+
+- CREATE DATABASE hipe_hris; 
+
+### 2. Configure the .env file
+
+- DB_CONNECTION=pgsql
+- DB_HOST=your_host
+- DB_PORT=your_port
+- DB_DATABASE=hipe_hris
+- DB_USERNAME=your_username
+- DB_PASSWORD=your_password
+
+### 3. Use the migration files 
+
+- php artisan migrate:fresh
+
+### 4. 

@@ -54,7 +54,15 @@ class SprintController extends Controller
     {
         $sprint = Sprint::findOrFail($id);
 
-        $sprint->fill($request->all());
+        $validated = $request->validate([
+            'name' => 'nullable', 
+            'status' => 'nullable', 
+            'title' => 'nullable', 
+            'start_date' => 'required|date', 
+            'expiration_date' => 'nullable'
+        ]);
+
+        $sprint->fill($validated);
 
         $sprint->save();
 
