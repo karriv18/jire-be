@@ -81,6 +81,8 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 - php artisan migrate:fresh
 
+
+
 # Entity Relationship Diagram (ERD)
 
 ## Project 
@@ -142,3 +144,23 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 - INT position_id FK position?
 
 
+
+## Modules Description
+
+### 1. Sign Up
+    - Creation of User account before going to Logging in and making account active
+
+### 2. Login
+    - User validation and accessing into all modules 
+
+### 3. Users 
+    - List of users. Managing positions and if the users is active, basically Users Management
+
+### 4. Projects
+    - Handling projects management through Status of that project and Project creation 
+ 
+### 5. Sprint 
+    - Listing of Sprint and Task creation upon the related sprint (assigning not included yet)
+
+### 6. Teams
+    - Listing of Teams and managable of teams 
