@@ -83,9 +83,14 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 # Entity Relationship Diagram (ERD)
 
-# Project { 
-    - INT id primary key
-    - VARCHAR (255) name 
-    - VARCHAR (255) status
-# }
+# Project 
+- INT id primary key
+- VARCHAR (255) name 
+- VARCHAR (255) status
+- TIMESTAMP created_at?
+- TIMESTAMP updated_at?
+- VARCHAR (255) title?
+- BOOLEAN is_active?
+- DATE start_date? 
+- DATE expiration_date?
 
