@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProjectController;
@@ -60,6 +61,16 @@ Route::prefix('notifications')->group(function () {
     Route::get('/', [NotificationController::class, 'index']);
     Route::get('/getNotification/{id}', [NotificationController::class, 'getNotification'])->name('getNotification');
     Route::put('/markAsRead', [NotificationController::class, 'markAsRead']);
+});
+
+Route::prefix('authentication')->group(function () { 
+    Route::post('login', [AuthenticationController::class, 'login'])->name('login');
+    Route::post('register', [AuthenticationController::class, 'register'])->name('register');
+    Route::post('logout', [AuthenticationController::class, 'logout'])->name('logout');
+
+    Route::middleware('auth:sanctum')->group(function () { 
+        Route::post('refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');
+    });
 });
 
 Route::middleware('auth:sanctum')->group(function () {
