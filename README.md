@@ -81,4 +81,11 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 - php artisan migrate:fresh
 
-### 4. 
+# Entity Relationship Diagram (ERD)
+
+# Project { 
+    - INT id primary key
+    - VARCHAR (255) name 
+    - VARCHAR (255) status
+# }
+
