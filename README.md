@@ -83,7 +83,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 # Entity Relationship Diagram (ERD)
 
-# Project 
+## Project 
 - INT id primary key
 - VARCHAR (255) name 
 - VARCHAR (255) status
@@ -93,4 +93,52 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 - BOOLEAN is_active?
 - DATE start_date? 
 - DATE expiration_date?
+
+## Sprint
+- INT id primary key 
+- VARCHAR (255) name
+- VARCHAR (255) description
+- VARCHAR (255) title
+- VARCHAR (255) status
+- INT project_id FK project
+- TIMESTAMP (255) created_at?
+- TIMESTAMP (255) updated_at?
+- BOOLEAN is_active?
+- DATE start_date?
+- DATE expiration_date? 
+
+## Tasks
+- INT id primary 
+- VARCHAR (255) name
+- VARCHAR (255) description
+- VARCHAR (255) status
+- VARCHAR (255) user_type
+- INT employee_id FK users
+- TIMESTAMP (255) created_at?
+- TIMESTAMP (255) updated_at?
+- VARCHAR (255) title?
+- INT story_points
+- VARCHAR (255) comments
+- INT sprint_id FK sprint?
+- INT project_id FK project?
+ 
+## Teams 
+- INT id primary 
+- VARCHAR (255) name
+- VARCHAR (255) description
+- TIMESTAMP created_at?
+- TIMESTAMP updated_at?
+
+## Users
+- INT id primary 
+- VARCHAR (255) name
+- VARCHAR (255) email
+- TIMESTAMP email_verified_at? 
+- VARCHAR (255) password
+- VARCHAR (100) remember_token?
+- TIMESTAMP created_at?
+- TIMESTAMP updated_at?
+- INT team_id FK teams?
+- INT position_id FK position?
+
 
