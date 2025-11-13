@@ -7,12 +7,17 @@ use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Traits\HttpApiResponse;
 use App\Services\AuthService;
 use App\Services\UserService;
 class AuthenticationController extends Controller
 {
     //
-    protected $authService, $userService;
+    use HttpApiResponse;
+
+    private readonly AuthService $authService; 
+
+    private readonly UserService $userService;
 
     public function __construct(AuthService $authService, UserService $userService)
     {
@@ -25,7 +30,7 @@ class AuthenticationController extends Controller
         $credentials = $request->validated();
 
         if (!Auth::attempt($credentials)) {
-            return 'Wrong credentials';
+            return $this->errorResponse('Wrong credentials');
         }
 
         $user = Auth::user();
@@ -60,13 +65,9 @@ class AuthenticationController extends Controller
 
         $cookie = cookie('refresh_token', $tokens['refresh_token'], $rtExpireTime, secure: true);
 
-        return response()->json([ 
-            'status' => 200, 
-            'data' => array_merge($body, [
-                'acccess_token' => $tokens['access_token']
-            ]), 
-            'message' => 'Success',
-        ])->withCookie($cookie);
+        return $this->successResponse(array_merge($body, [
+            'accessToken' => $tokens['access_token'],
+        ]))->withCookie($cookie);
     }
 
     public function refresh(Request $request)

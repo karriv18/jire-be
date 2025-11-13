@@ -64,9 +64,9 @@ Route::prefix('notifications')->group(function () {
 });
 
 Route::prefix('authentication')->group(function () { 
-    Route::post('login', [AuthenticationController::class, 'login'])->name('login');
-    Route::post('register', [AuthenticationController::class, 'register'])->name('register');
-    Route::post('logout', [AuthenticationController::class, 'logout'])->name('logout');
+    Route::post('/login', [AuthenticationController::class, 'login'])->name('login');
+    Route::post('/register', [AuthenticationController::class, 'register'])->name('register');
+    Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout');
 
     Route::middleware('auth:sanctum')->group(function () { 
         Route::post('refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');

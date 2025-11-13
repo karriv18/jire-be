@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
                 return str_replace('Bearer ', '', $request->headers->get('Authorization'));
             }
 
-            return $request->cookie('refreshToken') ?? '';
+            return $request->cookie('refresh_token') ?? '';
         };
     }
 }
