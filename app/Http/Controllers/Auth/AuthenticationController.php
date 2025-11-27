@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\UserResource;
@@ -9,7 +9,9 @@ use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Traits\HttpApiResponse;
 use App\Services\AuthService;
-use App\Services\UserService;
+use App\Services\User\UserService;
+use App\Http\Controllers\Controller;
+
 class AuthenticationController extends Controller
 {
     //

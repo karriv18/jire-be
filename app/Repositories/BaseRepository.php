@@ -3,6 +3,7 @@
 namespace App\Repositories;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Illuminate\Support\Collection;
 
 abstract class BaseRepository
 {
@@ -13,7 +14,7 @@ abstract class BaseRepository
         $this->model = $model;
     }
 
-    public function all()
+    public function all(): Collection
     {
         return $this->model->all();
     }
@@ -46,7 +47,7 @@ abstract class BaseRepository
         return $this->model->paginate($perPage);
     }
 
-    public function checkIsExists(int|array $id)
+    public function checkIsExists(int|array $id): bool
     {
         $isExists = false;
 
@@ -64,7 +65,7 @@ abstract class BaseRepository
         return boolval($this->model->find($id));
     }
 
-    public function format(array $data)
+    public function format(array $data): array
     {
         $saveCopy = [];
 

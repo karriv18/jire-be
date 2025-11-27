@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\User;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Repositories\BaseRepository;
+
 class UserRepository extends BaseRepository
 {
     public function __construct(User $user)
@@ -15,6 +17,7 @@ class UserRepository extends BaseRepository
         $userData['password'] = Hash::make($userData['password']); 
         return $this->model->create($userData);
     }
+    
     public function update($id, array $userData)
     {
         if (isset($userData['password'])) {
