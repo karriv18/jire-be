@@ -1,7 +1,6 @@
 <?php 
 
 namespace App\Services\User;
-use App\Models\User;
 use App\Repositories\User\UserRepository;
 use Exception;
 
@@ -16,7 +15,7 @@ class UserService {
     public function doRegister(array $user_data)
     { 
         if ($this->userRepository->checkEmailExists($user_data['email'])){ 
-            throw new Exception('The email is already taken'.);
+            throw new Exception('The email is already taken.');
         }
 
         return $this->userRepository->create($user_data);

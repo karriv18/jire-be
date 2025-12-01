@@ -8,9 +8,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Traits\HttpApiResponse;
-use App\Services\AuthService;
-use App\Services\User\UserService;
 use App\Http\Controllers\Controller;
+use App\Services\Auth\AuthService;
+use App\Services\User\UserService;
 
 class AuthenticationController extends Controller
 {
