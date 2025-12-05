@@ -7,10 +7,21 @@ use App\Models\Sprint;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Traits\HttpApiResponse;
+use App\Services\User\UserService;
 
 class DashboardController extends Controller
 {
     //
+    use HttpApiResponse;
+
+
+    public function __construct(
+        private readonly UserService $userService
+    )
+    { 
+    }
+
     public function index()
     {
         $users = User::count();

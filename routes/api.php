@@ -69,7 +69,7 @@ Route::prefix('authentication')->group(function () {
     Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout');
 
     Route::middleware('auth:sanctum')->group(function () { 
-        Route::post('refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');
+        Route::post('/refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');
     });
 });
 

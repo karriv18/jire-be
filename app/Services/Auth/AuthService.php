@@ -2,8 +2,26 @@
 
 namespace App\Services\Auth;
 use App\Enums\TokenAbility;
+use App\Models\User;
+use App\Repositories\User\UserRepository;
+use Exception;
 
 class AuthService { 
+
+    public function __construct(
+        private readonly UserRepository $userRepository
+    )
+    { 
+    }
+
+    public function doRegistration($userData): User 
+    { 
+        if ($this->userRepository->checkEmailExists($userData['email'])) { 
+            throw new Exception('The email is already taken.');
+        }
+
+        return $this->userRepository->create($userData);
+    }
 
     public function generateToken($user)
     { 

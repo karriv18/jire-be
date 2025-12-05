@@ -77,22 +77,6 @@ class EmployeeController extends Controller
             'employee_id' => $user->id,
         ])->withCookie($cookie);
 
-        // $data = $request->validate(
-        //     [
-        //         'email' => 'required',
-        //         'password' => 'required'
-        //     ],
-        //     [
-        //         'email.required' => 'Email is required',
-        //         'password.required' => 'Password is required'
-        //     ]
-        // );
-
-        // if (!$token = Auth::guard('api')->attempt($data)) {
-        //     return response()->json(['error' => 'Invalid Credentials'], 401);
-        // }
-
-        // return $this->responseWithToken($token);
     }
 
     public function getUserById(Request $request, $id)

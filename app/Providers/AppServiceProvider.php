@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Enums\TokenAbility;
+use App\Models\ExpiringAccessToken;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
 
@@ -18,10 +19,11 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     */
+    */
     public function boot(): void
     {
         //
+        $this->overrideSanctumConfigurationToSupportRefreshToken();
     }
 
     private function overrideSanctumConfigurationToSupportRefreshToken()
