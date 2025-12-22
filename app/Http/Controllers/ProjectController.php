@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use App\Http\Requests\ProjectRequest;
 
 class ProjectController extends Controller
 {
@@ -15,17 +16,9 @@ class ProjectController extends Controller
         return response()->json($projects, 200);
     }
 
-    public function store(Request $request)
+    public function store(ProjectRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:225',
-            'description' => 'required|string',
-            'status' => 'required|string|max:225',
-            'title' => 'required|string|max:225',
-            'is_active' => 'boolean',
-            'start_date' => 'required|date',
-            'expiration_date' => 'required|date'
-        ]);
+        $validated = $request->validated();
 
         $project = Project::create($validated);
 
