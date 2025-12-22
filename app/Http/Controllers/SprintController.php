@@ -58,6 +58,7 @@ class SprintController extends Controller
             'name' => 'nullable', 
             'status' => 'nullable', 
             'title' => 'nullable', 
+            'description' => 'nullable',
             'start_date' => 'required|date', 
             'expiration_date' => 'nullable'
         ]);
