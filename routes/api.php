@@ -42,12 +42,12 @@ Route::prefix('tasks')->group(function () {
     Route::put('/updateTask/{id}', [TaskController::class, 'updateTask']);
 });
 
-Route::prefix('project')->group(function () {
+Route::prefix('projects')->group(function () {
     Route::get('/', [ProjectController::class, 'index']);
-    Route::post('/addProject', [ProjectController::class, 'store']);
-    Route::get('/getProject/{id}', [ProjectController::class, 'getProjectById']);
+    Route::post('/add-project', [ProjectController::class, 'store']);
+    Route::get('/get-project/{id}', [ProjectController::class, 'getProjectById']);
     Route::put('/status/', [ProjectController::class, 'statusChange']);
-    Route::put('/updateProject/{id}', [ProjectController::class, 'updateProject']);
+    Route::put('/update/{id}', [ProjectController::class, 'updateProject']);
 });
 
 
