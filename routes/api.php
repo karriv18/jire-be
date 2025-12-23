@@ -25,12 +25,12 @@ Route::prefix('employee')->group(function () {
     Route::get('/getUserById/{id}', [EmployeeController::class, 'getUserById']);
 });
 
-Route::prefix('sprint')->group(function () {
+Route::prefix('sprints')->group(function () {
     Route::get('/', [SprintController::class, 'index']);
-    Route::post('/addSprint', [SprintController::class, 'store']);
-    Route::get('/getSprintById/{id}', [SprintController::class, 'getSprintById']);
-    Route::put('/updateSprint/{id}', [SprintController::class, 'updateSprint']);
-    Route::post('/deactivateSprint', [SprintController::class, 'deactivateSprint']);
+    Route::post('/add-sprint', [SprintController::class, 'store']);
+    Route::get('/get-sprint-by-id/{id}', [SprintController::class, 'getSprintById']);
+    Route::put('/update/{id}', [SprintController::class, 'updateSprint']);
+    Route::post('/deactivate', [SprintController::class, 'deactivateSprint']);
 });
 
 Route::prefix('tasks')->group(function () {
