@@ -17,7 +17,7 @@ class SprintRepository extends BaseRepository
         return $this->model->create($sprint);
     }
 
-    public function update($sprint_data, $id)
+    public function update($id, $sprint_data)
     {
         $sprint = $this->model->find($id);
 
@@ -28,7 +28,7 @@ class SprintRepository extends BaseRepository
 
     public function getAll()
     {
-        return $this->model->where('is_active', true)->get();
+        return $this->model->where('is_active', true)->orderBy('id', 'asc')->get();
     }
 
     public function getById($id)

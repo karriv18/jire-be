@@ -61,12 +61,7 @@ class SprintController extends Controller
     {
         try {
             $validated = $request->validated();
-
-            $sprint = $this->sprint_service->update($request, $id);
-
-            $sprint->fill($validated);
-
-            $sprint->save();
+            $sprint = $this->sprint_service->update($id, $validated);
 
             return response()->json(['sprint' => $sprint], 201);
         } catch (Exception $exception) {

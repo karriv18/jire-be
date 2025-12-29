@@ -18,9 +18,9 @@ class SprintService
         return $this->sprint_repository->create($sprint_data);
     }
 
-    public function update($sprint_data, $id)
+    public function update($id, $sprint_data)
     {
-        return $this->sprint_repository->update($sprint_data, $id);
+        return $this->sprint_repository->update($id, $sprint_data);
     }
 
     public function getAll()
