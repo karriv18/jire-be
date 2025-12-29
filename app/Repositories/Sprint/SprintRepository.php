@@ -17,7 +17,7 @@ class SprintRepository extends BaseRepository
         return $this->model->create($sprint);
     }
 
-    public function update($id, array $sprint_data)
+    public function update($sprint_data, $id)
     {
         $sprint = $this->model->find($id);
 
@@ -34,5 +34,10 @@ class SprintRepository extends BaseRepository
     public function getById($id)
     {
         return $this->model->where('id', $id)->where('is_active', true)->get();
+    }
+
+    public function deactivateSprint($id)
+    {
+        
     }
 }

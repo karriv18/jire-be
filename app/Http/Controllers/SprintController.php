@@ -24,19 +24,20 @@ class SprintController extends Controller
     {
         try {
             $sprints = $this->sprint_service->getAll(); //Sprint::where('is_active', true)->get();
-            
+
             return response()->json($sprints, 200);
         } catch (Exception $exception) {
-            return $exception->getMessage();  
+            return $exception->getMessage();
         }
 
     }
 
     public function store(SprintRequest $request)
     {
-        $sprint_data = $request->validated();
 
         try {
+            $sprint_data = $request->validated();
+
             $sprint = $this->sprint_service->create($sprint_data);
 
             return response()->json($sprint, 201);
@@ -45,42 +46,32 @@ class SprintController extends Controller
         }
     }
 
-    public function getSprintById(Request $request, $id)
+    public function getSprintById(SprintRequest $request, $id)
     {
-        $sprint = Sprint::where('id', '=', $id)->get();
+        try {
+            $sprint = $this->sprint_service->getById($id);
 
-        return response()->json($sprint, 201);
+            return response()->json($sprint, 200);
+        } catch (Exception $exception) {
+            return $exception->getMessage();
+        }
     }
 
-    public function statusChange(Request $request, $id)
+    public function updateSprint(SprintRequest $request, $id)
     {
-        $sprint = Sprint::find($id);
+        try {
+            $validated = $request->validated();
 
-        $sprint->is_active = $request->is_active;
+            $sprint = $this->sprint_service->update($request, $id);
 
-        $sprint->save();
+            $sprint->fill($validated);
 
-        return response()->json(['sprint' => $sprint], 200);
-    }
+            $sprint->save();
 
-    public function updateSprint(Request $request, $id)
-    {
-        $sprint = Sprint::findOrFail($id);
-
-        $validated = $request->validate([
-            'name' => 'nullable',
-            'status' => 'nullable',
-            'title' => 'nullable',
-            'description' => 'nullable',
-            'start_date' => 'required|date',
-            'expiration_date' => 'nullable'
-        ]);
-
-        $sprint->fill($validated);
-
-        $sprint->save();
-
-        return response()->json(['sprint' => $sprint], 200);
+            return response()->json(['sprint' => $sprint], 201);
+        } catch (Exception $exception) {
+            return $exception->getMessage(); 
+        }
     }
 
     public function deactivateSprint(Request $request)

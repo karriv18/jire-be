@@ -18,6 +18,11 @@ class SprintService
         return $this->sprint_repository->create($sprint_data);
     }
 
+    public function update($sprint_data, $id)
+    {
+        return $this->sprint_repository->update($sprint_data, $id);
+    }
+
     public function getAll()
     {
         return $this->sprint_repository->getAll();
@@ -25,6 +30,6 @@ class SprintService
 
     public function getById($id)
     {
-        
+        return $this->sprint_repository->getById($id);
     }
 }
