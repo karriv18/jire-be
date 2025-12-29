@@ -3,33 +3,46 @@
 namespace App\Http\Controllers;
 
 use App\Models\Sprint;
+use App\Services\Sprint\SprintService;
+use Exception;
 use Illuminate\Http\Request;
+use App\Http\Requests\SprintRequest;
+use App\Traits\HttpApiResponse;
 
 class SprintController extends Controller
 {
     //
-    public function index()
-    {
-        $sprints = Sprint::where('is_active', true)->get();
+    use HttpApiResponse;
 
-        return response()->json($sprints, 200);
+
+    public function __construct(
+        private readonly SprintService $sprint_service
+    ) {
     }
 
-    public function store(Request $request)
+    public function index()
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'status' => 'required|string|max:255',
-            'title' => 'required|string|max:255',
-            'is_active' => 'boolean',
-            'start_date' => 'required|date',
-            'expiration_date' => 'required|date',
-            'project_id' => 'required|int',
-        ]);
+        try {
+            $sprints = $this->sprint_service->getAll(); //Sprint::where('is_active', true)->get();
+            
+            return response()->json($sprints, 200);
+        } catch (Exception $exception) {
+            return $exception->getMessage();  
+        }
 
-        $sprint = Sprint::create($validated);
-        return response()->json($sprint, 201);
+    }
+
+    public function store(SprintRequest $request)
+    {
+        $sprint_data = $request->validated();
+
+        try {
+            $sprint = $this->sprint_service->create($sprint_data);
+
+            return response()->json($sprint, 201);
+        } catch (Exception $exception) {
+            return $exception->getMessage();
+        }
     }
 
     public function getSprintById(Request $request, $id)
@@ -55,11 +68,11 @@ class SprintController extends Controller
         $sprint = Sprint::findOrFail($id);
 
         $validated = $request->validate([
-            'name' => 'nullable', 
-            'status' => 'nullable', 
-            'title' => 'nullable', 
+            'name' => 'nullable',
+            'status' => 'nullable',
+            'title' => 'nullable',
             'description' => 'nullable',
-            'start_date' => 'required|date', 
+            'start_date' => 'required|date',
             'expiration_date' => 'nullable'
         ]);
 
