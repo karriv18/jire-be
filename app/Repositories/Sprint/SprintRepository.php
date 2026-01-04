@@ -38,6 +38,6 @@ class SprintRepository extends BaseRepository
 
     public function deactivateSprint($id)
     {
-        
+        $sprint = $this->model->where('id', '=', $id)->first();
     }
 }
