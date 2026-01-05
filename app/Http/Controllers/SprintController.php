@@ -61,26 +61,23 @@ class SprintController extends Controller
     {
         try {
             $validated = $request->validated();
-            
+
             $sprint = $this->sprint_service->update($id, $validated);
 
             return response()->json(['sprint' => $sprint], 201);
         } catch (Exception $exception) {
-            return $exception->getMessage(); 
+            return $exception->getMessage();
         }
     }
 
     public function deactivateSprint(Request $request)
     {
-        $sprint = Sprint::where('id', '=', $request->id)->first();
+        try {
+            $sprint = $this->sprint_service->deactivateSprint($request->id);
 
-        $validated = $request->validate([
-            'is_active' => 'boolean|required',
-        ]);
-
-        $sprint->is_active = $validated['is_active'];
-        $sprint->save();
-
-        return response()->json(['is_active' => $sprint], 200);
+            return response()->json(['sprint' => $sprint], 200);
+        } catch (Exception $exception) {
+            return $exception->getMessage();
+        }
     }
 }

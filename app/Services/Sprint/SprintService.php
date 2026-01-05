@@ -32,4 +32,9 @@ class SprintService
     {
         return $this->sprint_repository->getById($id);
     }
+
+    public function deactivateSprint($id)
+    {
+        return $this->sprint_repository->deactivateSprint($id);
+    }
 }
