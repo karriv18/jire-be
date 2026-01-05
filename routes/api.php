@@ -38,7 +38,8 @@ Route::prefix('tasks')->group(function () {
     Route::post('/create', [TaskController::class, 'store']);
     Route::get('/get-task-all-by-employee-id/{id}', [TaskController::class, 'getTaskAllByEmployeeId']);
     Route::post('/update-status', [TaskController::class, 'statusChange']);
-    Route::post('/get-tasks-by-sprint', [TaskController::class, 'getTaskBySprintId']);
+    Route::get('/get-tasks-by-sprint/{id}', [TaskController::class, 'getTaskBySprintId']);
+    Route::get('/get-tasks-listings/{id}', [TaskController::class, 'getTasksBySprintIdListing']);
     Route::put('/update-task/{id}', [TaskController::class, 'updateTask']);
 });
 
