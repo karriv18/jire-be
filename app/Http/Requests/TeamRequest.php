@@ -24,7 +24,7 @@ class TeamRequest extends FormRequest
         return [
             //
             'name' => 'required|string', 
-            'description' => 'nullable'
+            'description' => 'required|string'
         ];
     }
 }

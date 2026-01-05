@@ -34,7 +34,6 @@ class SprintController extends Controller
 
     public function store(SprintRequest $request)
     {
-
         try {
             $sprint_data = $request->validated();
 

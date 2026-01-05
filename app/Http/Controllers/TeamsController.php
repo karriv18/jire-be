@@ -2,33 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\Team\TeamService;
 use App\Models\Teams;
 use App\Http\Requests\TeamRequest;
+use Exception;
 
 class TeamsController extends Controller
 {
     //
     public function __construct(
-    )
-    {}
+        private readonly TeamService $team_service
+    ) {
+    }
 
     public function index()
     {
-        $teams = Teams::all();
+        try {
+            $teams = $this->team_service->getAll();
 
-        return response()->json($teams, 200);
+            return response()->json($teams, 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+
+        }
     }
 
     public function store(TeamRequest $request)
     {
-        $team_data = $request->validated([
-            'name' => 'required|string',
-            'description' => 'required|string'
-        ]);
+        try {
+            $team_data = $request->validated();
 
-        $team = Teams::create($team_data);
+            $team = $this->team_service->create($team_data);
 
-        return response()->json(['team' => $team], 201);
+            return response()->json(['team', $team], 201);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
     }
 }

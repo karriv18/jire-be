@@ -27,7 +27,10 @@ class TeamService
         return $this->team_repository->getAll();
     }
 
-    
+    public function deactivateTeam($id)
+    {
+        return $this->team_repository->deactivateTeam($id);
+    }
 }
 
 ?>

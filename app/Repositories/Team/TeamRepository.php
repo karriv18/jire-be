@@ -38,6 +38,13 @@ class TeamRepository extends BaseRepository
 
     public function deactivateTeam($id)
     {
+        $team = $this->model->where('id', '=', $id)->first(); 
+
+        $team->is_active = false;
+
+        $team->save();
+
+        return $team;
 
     }
 }
