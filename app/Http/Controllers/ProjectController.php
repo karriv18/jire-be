@@ -16,7 +16,7 @@ class ProjectController extends Controller
     }
     public function index()
     {
-        $projects = $this->project_service->getAll(); //Project::where('is_active', true)->get();
+        $projects = $this->project_service->getAll();//Project::where('is_active', true)->get();
 
         return response()->json($projects, 200);
     }
