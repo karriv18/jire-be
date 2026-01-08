@@ -40,4 +40,9 @@ class UserRepository extends BaseRepository
     { 
         return $this->model->paginate($perPage);
     }
+
+    public function count()
+    {
+        return $this->model::count();
+    }
 }

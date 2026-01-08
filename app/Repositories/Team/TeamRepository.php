@@ -47,6 +47,11 @@ class TeamRepository extends BaseRepository
         return $team;
 
     }
+
+    public function count()
+    {
+        return $this->model::count();
+    }
 }
 
 ?>

@@ -46,4 +46,9 @@ class SprintRepository extends BaseRepository
         
         return $sprint;
     }
+
+    public function count()
+    {
+        return $this->model->where('is_active', true)->count();
+    }
 }

@@ -4,13 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use App\Services\Task\TaskService;
+
 class TaskController extends Controller
 {
     //
+    public function __construct(
+        private readonly TaskService $task_service
+    ){
+    }
+
     public function index()
     {
-        $tasks = Task::all();
-
+        $tasks = $this->task_service->getAll(); //Task::all();
+        
         return response()->json($tasks, 200);
     }
 

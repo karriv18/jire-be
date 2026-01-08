@@ -6,20 +6,22 @@ use Exception;
 
 class UserService { 
 
-    private readonly UserRepository $userRepository;
-
-    public function __construct(UserRepository $userRepository){ 
-        $this->userRepository = $userRepository;
+    public function __construct(
+        private readonly UserRepository $user_repository)
+    { 
     }
 
     public function doRegister(array $user_data)
     { 
-        if ($this->userRepository->checkEmailExists($user_data['email'])){ 
+        if ($this->user_repository->checkEmailExists($user_data['email'])){ 
             throw new Exception('The email is already taken.');
         }
 
-        return $this->userRepository->create($user_data);
+        return $this->user_repository->create($user_data);
     }
 
-    
+    public function count()
+    {
+        return $this->user_repository->count();
+    }
 }

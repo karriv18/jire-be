@@ -37,4 +37,9 @@ class SprintService
     {
         return $this->sprint_repository->deactivateSprint($id);
     }
+
+    public function count()
+    {
+        return $this->sprint_repository->count();
+    }
 }

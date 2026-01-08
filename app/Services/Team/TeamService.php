@@ -22,6 +22,11 @@ class TeamService
         return $this->team_repository->update($id, $team_data);
     }
 
+    public function getById($id)
+    {
+        return $this->team_repository->getById($id);
+    }
+
     public function getAll()
     {
         return $this->team_repository->getAll();

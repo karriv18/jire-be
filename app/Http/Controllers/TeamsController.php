@@ -39,4 +39,26 @@ class TeamsController extends Controller
             return response()->json($exception->getMessage(), 404);
         }
     }
+
+    public function getById(TeamRequest $request, $id)
+    {
+        try {
+            $team = $this->team_service->getById($id);
+
+            return response()->json(['team', $team], 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
+    }
+
+    public function updateTeam(TeamRequest $request, $id)
+    {
+        try {
+            $team = $this->team_service->update($id, $request);
+
+            return response()->json(['team', $team], 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
+    }
 }

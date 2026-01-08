@@ -3,15 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Services\Project\ProjectService;
 use Illuminate\Http\Request;
 use App\Http\Requests\ProjectRequest;
 
 class ProjectController extends Controller
 {
     //
+    public function __construct(
+        private readonly ProjectService $project_service
+    ) {
+    }
     public function index()
     {
-        $projects = Project::where('is_active', true)->get();
+        $projects = $this->project_service->getAll(); //Project::where('is_active', true)->get();
 
         return response()->json($projects, 200);
     }
