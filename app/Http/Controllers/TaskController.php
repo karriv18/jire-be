@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use App\Http\Requests\TaskRequest;
 use App\Services\Task\TaskService;
 
 class TaskController extends Controller
@@ -16,14 +17,16 @@ class TaskController extends Controller
 
     public function index()
     {
-        $tasks = $this->task_service->getAll(); //Task::all();
+        $tasks = $this->task_service->getAll();
         
         return response()->json($tasks, 200);
     }
 
-    public function store(Request $request)
+    public function store(TaskRequest $request)
     {
-        $task = Task::create($request->all());
+        $validated = $request->validated();
+
+        $task = $this->task_service->create($validated); 
 
         return response()->json($task, 201);
     }
@@ -41,17 +44,18 @@ class TaskController extends Controller
 
     public function getTaskAllByEmployeeId(Request $request, $id)
     {
-        $tasks = Task::where('employee_id', '=', $id)
-            ->get();
+        $tasks = $this->task_service->getByEmployeeId($id);
 
         return response()->json(['tasks' => $tasks], 200);
     }
 
-    public function updateTask(Request $request, $id)
+    public function update(TaskRequest $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $validated = $request->validated();
 
-        $validated = $request->validate([
+        $task = $this->task_service->update($id, $validated);
+
+        /* $validated = $request->validate([
             'description' => 'string',
             'name' => 'required|string|max:255',
             'status' => 'required|string|max:255',
@@ -60,14 +64,12 @@ class TaskController extends Controller
             'user_type' => 'required|string',
             'title' => 'required|string|max:255',
             'comments' => 'nullable|string'
-        ]);
-
-        $task->update($validated);
+        ]); */
 
         return response()->json(['task' => $task], 200);
     }
 
-    public function getTaskById(Request $request, $id)
+    public function getById(Request $request, $id)
     {
         $task = Task::findOrFail($id);
 

@@ -40,7 +40,7 @@ Route::prefix('tasks')->group(function () {
     Route::post('/update-status', [TaskController::class, 'statusChange']);
     Route::get('/get-tasks-by-sprint/{id}', [TaskController::class, 'getTaskBySprintId']);
     Route::get('/get-tasks-listings/{id}', [TaskController::class, 'getTasksBySprintIdListing']);
-    Route::put('/update-task/{id}', [TaskController::class, 'updateTask']);
+    Route::put('/update-task/{id}', [TaskController::class, 'update']);
 });
 
 Route::prefix('projects')->group(function () {
@@ -48,7 +48,7 @@ Route::prefix('projects')->group(function () {
     Route::post('/add-project', [ProjectController::class, 'store']);
     Route::get('/get-project/{id}', [ProjectController::class, 'getById']);
     Route::put('/status/', [ProjectController::class, 'statusChange']);
-    Route::put('/update/{id}', [ProjectController::class, 'updateProject']);
+    Route::put('/update/{id}', [ProjectController::class, 'update']);
 });
 
 

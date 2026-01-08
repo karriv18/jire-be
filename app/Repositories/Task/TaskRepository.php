@@ -36,6 +36,11 @@ class TaskRepository extends BaseRepository
         return $this->model->where('id', $id)->where('is_active', true)->get();
     }
 
+    public function getByEmployeeId($id)
+    {
+        return $this->model->where('employee_id', $id)->first();
+    }
+
     public function deactivateTask($id)
     {
         $task = $this->model->where('id', '=', $id)->first();

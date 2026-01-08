@@ -16,6 +16,11 @@ class TaskService
         return $this->task_repository->create($task_data);
     }
 
+    public function update($id, $data)
+    {
+        return $this->task_repository->update($id, $data);
+    }
+
     public function getAll()
     {
         return $this->task_repository->getAll();
@@ -24,6 +29,11 @@ class TaskService
     public function getById($id)
     {
         return $this->task_repository->getById($id);
+    }
+
+    public function getByEmployeeId($id)
+    {
+        return $this->task_repository->getByEmployeeId($id);
     }
 
     public function deactivateTask($id)

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Services\Project\ProjectService;
 use Illuminate\Http\Request;
 use App\Http\Requests\ProjectRequest;
@@ -14,9 +13,10 @@ class ProjectController extends Controller
         private readonly ProjectService $project_service
     ) {
     }
+
     public function index()
     {
-        $projects = $this->project_service->getAll();//Project::where('is_active', true)->get();
+        $projects = $this->project_service->getAll();
 
         return response()->json($projects, 200);
     }
@@ -25,36 +25,32 @@ class ProjectController extends Controller
     {
         $validated = $request->validated();
 
-        $project = Project::create($validated);
+        $project = $this->project_service->create($validated);
 
-        return response()->json($project, 201);
+        return response()->json(['project' => $project], 201);
     }
 
-    public function getProjectById(Request $request, $id)
+    public function getById(ProjectRequest $request, $id)
     {
-        $project = Project::where('id', '=', $id)->get();
+        $project = $this->project_service->getById($id);
 
-        return response()->json($project, 201);
+        return response()->json(['project' => $project], 201);
     }
 
-    public function statusChange(Request $request, $id)
+    public function statusChange(ProjectRequest $request, $id)
     {
-        $project = Project::find($id);
+        $validated = $request->validated();
 
-        $project->is_active = $request->is_active;
-
-        $project->save();
+        $project = $this->project_service->getById($id);
 
         return response()->json(['project' => $project], 200);
     }
 
-    public function updateProject(Request $request, $id)
+    public function update(Request $request, $id)
     {
-        $project = Project::findOrFail($id);
+        $validated = $request->validated();
 
-        $project->fill($request->all());
-
-        $project->save();
+        $project = $this->project_service->update($id, $validated);
 
         return response()->json(['project' => $project], 200);
     }
