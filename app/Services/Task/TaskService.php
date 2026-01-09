@@ -36,6 +36,11 @@ class TaskService
         return $this->task_repository->getByEmployeeId($id);
     }
 
+    public function getTasksBySprintIdListing($id)
+    {
+        return $this->task_repository->getTasksBySprintIdListing($id);
+    }
+
     public function deactivateTask($id)
     {
         return $this->task_repository->deactivateTask($id);

@@ -6,29 +6,41 @@ use App\Models\Task;
 use Illuminate\Http\Request;
 use App\Http\Requests\TaskRequest;
 use App\Services\Task\TaskService;
+use Exception;
 
 class TaskController extends Controller
 {
     //
     public function __construct(
         private readonly TaskService $task_service
-    ){
+    ) {
     }
 
     public function index()
     {
-        $tasks = $this->task_service->getAll();
-        
-        return response()->json($tasks, 200);
+        try {
+            $tasks = $this->task_service->getAll();
+
+            return response()->json($tasks, 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
+
     }
 
     public function store(TaskRequest $request)
     {
-        $validated = $request->validated();
+        try {
+            $validated = $request->validated();
 
-        $task = $this->task_service->create($validated); 
+            $task = $this->task_service->create($validated);
 
-        return response()->json($task, 201);
+            return response()->json($task, 201);
+        } catch (Exception $exception) {
+            return response()->json(400);
+        }
+
+
     }
 
     public function statusChange(Request $request)
@@ -44,36 +56,37 @@ class TaskController extends Controller
 
     public function getTaskAllByEmployeeId(Request $request, $id)
     {
-        $tasks = $this->task_service->getByEmployeeId($id);
+        try {
+            $tasks = $this->task_service->getByEmployeeId($id);
 
-        return response()->json(['tasks' => $tasks], 200);
+            return response()->json(['tasks' => $tasks], 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
+
     }
 
     public function update(TaskRequest $request, $id)
     {
-        $validated = $request->validated();
+        try {
+            $validated = $request->validated();
 
-        $task = $this->task_service->update($id, $validated);
-
-        /* $validated = $request->validate([
-            'description' => 'string',
-            'name' => 'required|string|max:255',
-            'status' => 'required|string|max:255',
-            'story_points' => 'required|integer',
-            'employee_id' => 'required|integer',
-            'user_type' => 'required|string',
-            'title' => 'required|string|max:255',
-            'comments' => 'nullable|string'
-        ]); */
-
-        return response()->json(['task' => $task], 200);
+            $task = $this->task_service->update($id, $validated);
+            return response()->json(['task' => $task], 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 400);
+        }
     }
 
     public function getById(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
-
-        return response()->json(['task' => $task], 200);
+        try {
+            $task = $this->task_service->getById($id);
+            
+            return response()->json(['task' => $task], 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
     }
 
     public function getTaskBySprintId(Request $request, $id)
@@ -85,11 +98,14 @@ class TaskController extends Controller
         return response()->json(['task' => $task], 200);
     }
 
-    public function getTasksBySprintIdListing(Request $request, $id)
+    public function getTasksBySprintIdListing(TaskRequest $request, $id)
     {
-        $tasks = Task::where('sprint_id', '=', $id)
-            ->get();
+        try {
+            $tasks = $this->task_service->getTasksBySprintIdListing($id);
 
-        return response()->json( $tasks, 200);
+            return response()->json($tasks, 200);
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
     }
 }
