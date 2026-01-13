@@ -54,8 +54,10 @@ Route::prefix('projects')->group(function () {
 
 Route::prefix('team')->group(function () {
     Route::get('/', [TeamsController::class, 'index']);
+    Route::get('/users/{id}', [TeamsController::class, '']);
     Route::post('/create', [TeamsController::class, 'store']);
     Route::get('/get-team/{id}', [TeamsController::class, 'getById']);
+    Route::put('/update/{id', [TeamsController::class, 'update']);
 });
 
 Route::prefix('notifications')->group(function () {

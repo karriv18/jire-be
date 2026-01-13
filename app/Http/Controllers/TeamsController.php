@@ -51,7 +51,16 @@ class TeamsController extends Controller
         }
     }
 
-    public function updateTeam(TeamRequest $request, $id)
+    public function getUserByTeam(TeamRequest $request, $id)
+    {
+        try {
+            // $users = 
+        } catch (Exception $exception) {
+            return response()->json($exception->getMessage(), 404);
+        }
+    }
+
+    public function update(TeamRequest $request, $id)
     {
         try {
             $team = $this->team_service->update($id, $request);
