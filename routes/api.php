@@ -21,8 +21,9 @@ Route::prefix('dashboard')->group(function () {
 });
 
 Route::prefix('employee')->group(function () {
-    Route::get('/index', [EmployeeController::class, 'index']);
+    Route::get('/', [EmployeeController::class, 'index']);
     Route::get('/getUserById/{id}', [EmployeeController::class, 'getUserById']);
+    // Route::get();
 });
 
 Route::prefix('sprints')->group(function () {
@@ -54,7 +55,7 @@ Route::prefix('projects')->group(function () {
 
 Route::prefix('team')->group(function () {
     Route::get('/', [TeamsController::class, 'index']);
-    Route::get('/users/{id}', [TeamsController::class, '']);
+    Route::get('/users/{id}', [TeamsController::class, 'getUserByTeam']);
     Route::post('/create', [TeamsController::class, 'store']);
     Route::get('/get-team/{id}', [TeamsController::class, 'getById']);
     Route::put('/update/{id', [TeamsController::class, 'update']);

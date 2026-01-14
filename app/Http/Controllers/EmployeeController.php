@@ -6,7 +6,6 @@ use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,6 +13,12 @@ use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
+
+    public function __construct(
+        
+    ) {
+    }
+
     public function index()
     {
         // $employee = User::all();
@@ -38,7 +43,7 @@ class EmployeeController extends Controller
                 ];
             });
 
-        return response()->json(['employee' => $employee], 201);
+        return response()->json($employee, 200);
     }
 
     public function store(Request $request)

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User as Authenticable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
+use App\Models\Task;
 
 class Employee extends Authenticable implements JWTSubject
 {

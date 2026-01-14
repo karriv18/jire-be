@@ -36,6 +36,11 @@ class UserRepository extends BaseRepository
         return $this->model->whereEmail($email)->count() > 0;
     }
 
+    public function getByTeamId($id)
+    {
+        return $this->model->where('team_id', $id)->get();
+    }
+
     public function paginate(int $perPage)
     { 
         return $this->model->paginate($perPage);

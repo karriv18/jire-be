@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Services\Team\TeamService;
-use App\Models\Teams;
 use App\Http\Requests\TeamRequest;
+use App\Services\User\UserService;
+use Illuminate\Http\Request;
 use Exception;
 
 class TeamsController extends Controller
 {
     //
     public function __construct(
-        private readonly TeamService $team_service
+        private readonly TeamService $team_service, 
+        private readonly UserService $user_service
     ) {
     }
 
@@ -51,10 +53,12 @@ class TeamsController extends Controller
         }
     }
 
-    public function getUserByTeam(TeamRequest $request, $id)
+    public function getUserByTeam(Request $request, $id)
     {
         try {
-            // $users = 
+            $users = $this->user_service->getByTeamId($id);
+
+            return response()->json($users, 200);
         } catch (Exception $exception) {
             return response()->json($exception->getMessage(), 404);
         }

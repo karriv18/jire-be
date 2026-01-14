@@ -20,6 +20,11 @@ class UserService {
         return $this->user_repository->create($user_data);
     }
 
+    public function getByTeamId($id) 
+    {
+        return $this->user_repository->getByTeamId($id);
+    }
+
     public function count()
     {
         return $this->user_repository->count();
