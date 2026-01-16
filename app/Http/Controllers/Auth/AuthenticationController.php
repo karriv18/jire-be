@@ -17,14 +17,9 @@ class AuthenticationController extends Controller
     //
     use HttpApiResponse;
 
-    private readonly AuthService $authService; 
-
-    private readonly UserService $userService;
-
-    public function __construct(AuthService $authService, UserService $userService)
+    public function __construct(
+        private readonly AuthService $authService, private readonly UserService $userService)
     {
-        $this->authService = $authService;
-        $this->userService = $userService;
     }
 
     public function login(LoginRequest $request)
