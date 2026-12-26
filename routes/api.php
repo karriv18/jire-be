@@ -10,6 +10,13 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\TeamsController;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware('auth:sanctum')->get('/test-auth', function (Request $request) {
+    return response()->json([
+        'authenticated' => true,
+        'user' => $request->user(),
+    ]);
+});
+
 Route::prefix('auth')->group(function () {
     Route::post('/login', [EmployeeController::class, 'login'])->name('login');
     Route::post('/signup', [EmployeeController::class, 'store']);
@@ -67,15 +74,15 @@ Route::prefix('notifications')->group(function () {
     Route::put('/markAsRead', [NotificationController::class, 'markAsRead']);
 });
 
-Route::prefix('authentication')->group(function () { 
-    Route::post('/login', [AuthenticationController::class, 'login'])->name('login');
-    Route::post('/register', [AuthenticationController::class, 'register'])->name('register');
-    Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout');
+// Route::prefix('authentication')->group(function () { 
+//     Route::post('/login', [AuthenticationController::class, 'login'])->name('login');
+//     Route::post('/register', [AuthenticationController::class, 'register'])->name('register');
+//     Route::post('/logout', [AuthenticationController::class, 'logout'])->name('logout');
 
-    Route::middleware('auth:sanctum')->group(function () { 
-        Route::post('/refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');
-    });
-});
+//     Route::middleware('auth:sanctum')->group(function () { 
+//         Route::post('/refresh-token', [AuthenticationController::class, 'refresh'])->name('refresh');
+//     });
+// });
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [EmployeeController::class, 'user'])->name('user');
