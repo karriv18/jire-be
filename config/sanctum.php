@@ -4,8 +4,8 @@ use Laravel\Sanctum\Sanctum;
 
 return [
     'personal_access_token_model' => App\Models\ExpiringAccessToken::class,
-
-    'expiration' => env('ACCESS_TOKEN_EXPIRATION_TIME', 15),
+    'expiration' => null, //env('ACCESS_TOKEN_EXPIRATION_TIME', 15),
+    'access_expiration' => env('ACCESS_TOKEN_EXPIRATION_TIME', 15),
     'rt_expiration' => env('REFRESH_TOKEN_EXPIRATION_TIME', 24 * 60),
     /*
     |--------------------------------------------------------------------------
@@ -51,7 +51,7 @@ return [
     */
 
 
-    
+
     /*
     |--------------------------------------------------------------------------
     | Token Prefix

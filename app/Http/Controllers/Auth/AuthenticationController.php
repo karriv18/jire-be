@@ -18,8 +18,9 @@ class AuthenticationController extends Controller
     use HttpApiResponse;
 
     public function __construct(
-        private readonly AuthService $authService, private readonly UserService $userService)
-    {
+        private readonly AuthService $authService,
+        private readonly UserService $userService
+    ) {
     }
 
     public function login(LoginRequest $request)
@@ -39,20 +40,19 @@ class AuthenticationController extends Controller
     }
 
     public function register(RegisterRequest $request)
-    { 
-        $user_data = $request->validated(); 
-        
-        try { 
+    {
+        $user_data = $request->validated();
+
+        try {
             $user = $this->userService->doRegister($user_data);
-        }
-        catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return $exception->getMessage();
         }
 
         $tokens = $this->authService->generateToken($user);
 
         return $this->sendResponseTokens($tokens, [
-            'user' =>  UserResource::make($user),
+            'user' => UserResource::make($user),
         ]);
     }
 
@@ -68,11 +68,20 @@ class AuthenticationController extends Controller
     }
 
     public function refresh(Request $request)
-    { 
-        $user = Auth::user(); 
-        $request->user()->tokens()->delete(); 
-        $tokens = $this->authService->generateToken($user); 
+    {
+        $user = $request->user();
+        $currentToken = $user->currentAccessToken();
 
-        return $this->sendResponseTokens($tokens);
+        try {
+            $tokens = $this->authService->refreshToken(
+                $user,
+                $currentToken
+            );
+
+            return $this->sendResponseTokens($tokens);
+
+        } catch (\Exception $exception) {
+            return $this->errorResponse($exception->getMessage());
+        }
     }
 }

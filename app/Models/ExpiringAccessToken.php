@@ -7,23 +7,18 @@ use Illuminate\Support\Carbon;
 
 class ExpiringAccessToken extends SanctumToken
 {
-    //
-    protected static function booted(){ 
-        static::creating(function ($token) { 
-            $token->expires_at = Carbon::now()->addMinutes(
-                config('sanctum.expiration', 60)
-            );
-        });
-    }
+    protected $table = 'personal_access_tokens';
 
-    public function isExpired() { 
+    public function isExpired(): bool
+    {
         return $this->expires_at && $this->expires_at->isPast();
     }
 
-    public static function findToken($token){ 
-        $instance = parent::findToken($token); 
+    public static function findToken($token)
+    {
+        $instance = parent::findToken($token);
 
-        if ($instance && $instance->isExpired()){ 
+        if ($instance && $instance->isExpired()) {
             return null;
         }
 
