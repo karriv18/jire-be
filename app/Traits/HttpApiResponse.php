@@ -10,7 +10,7 @@ trait HttpApiResponse
     public function successResponse($data = [], $message = 'Success.', $code = Response::HTTP_OK)
     {
         return response()->json([ 
-            'status'> true, 
+            'status' => true, 
             'data' => $data, 
             'message' => $message,
         ], $code);

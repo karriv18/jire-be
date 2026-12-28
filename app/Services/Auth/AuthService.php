@@ -53,7 +53,7 @@ class AuthService
             !$currentToken ||
             !$currentToken->can(TokenAbility::ISSUE_ACCESS_TOKEN->value)
         ) {
-            throw new \Exception('Invalid refresh token.');
+            throw new Exception('Invalid refresh token.');
         }
 
         return DB::transaction(function () use ($user, $currentToken) {

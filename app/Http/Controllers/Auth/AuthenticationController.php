@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\TokenAbility;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\UserResource;
+use App\Models\ExpiringAccessToken;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
@@ -58,9 +60,19 @@ class AuthenticationController extends Controller
 
     private function sendResponseTokens(array $tokens, $body = [])
     {
-        $rtExpireTime = config('sanctum.rt_expiration');
+        $rtExpireTime = (int) config('sanctum.rt_expiration');
 
-        $cookie = cookie('refresh_token', $tokens['refresh_token'], $rtExpireTime, secure: true);
+        $cookie = cookie(
+            'refresh_token',
+            $tokens['refresh_token'],
+            $rtExpireTime,
+            '/',
+            null,
+            app()->environment('production'),
+            true,
+            false,
+            'lax'
+        );
 
         return $this->successResponse(array_merge($body, [
             'accessToken' => $tokens['access_token'],
@@ -69,19 +81,66 @@ class AuthenticationController extends Controller
 
     public function refresh(Request $request)
     {
-        $user = $request->user();
-        $currentToken = $user->currentAccessToken();
+        $refreshToken = $request->cookie('refresh_token');
 
-        try {
-            $tokens = $this->authService->refreshToken(
-                $user,
-                $currentToken
-            );
-
-            return $this->sendResponseTokens($tokens);
-
-        } catch (\Exception $exception) {
-            return $this->errorResponse($exception->getMessage());
+        if (!$refreshToken) {
+            return $this->errorResponse("Refresh token not found.");
         }
+
+        $currentToken = ExpiringAccessToken::findToken($refreshToken);
+
+        if (!$currentToken) {
+            return $this->errorResponse("Invalid or expired refresh token.");
+        }
+
+        if (!$currentToken->can(TokenAbility::ISSUE_ACCESS_TOKEN->value)) {
+            return $this->errorResponse("Invalid refresh token.");
+        }
+
+        $user = $currentToken->tokenable;
+
+        $tokens = $this->authService->refreshToken(
+            $user,
+            $currentToken
+        );
+
+        return $this->sendResponseTokens($tokens, [
+            'user' => UserResource::make($user)
+        ]);
+    }
+
+    public function logout(Request $request)
+    {
+        $user = $request->user();
+
+        $user->currentAccessToken()?->delete();
+
+        $refreshToken = $request->cookie('refresh_token');
+
+        if ($refreshToken) {
+            $currentRefreshToken = ExpiringAccessToken::findToken($refreshToken);
+
+            if (
+                $currentRefreshToken &&
+                $currentRefreshToken->tokenable_id === $user->getKey() &&
+                $currentRefreshToken->tokenable_type === $user->getMorphClass() &&
+                $currentRefreshToken->can(TokenAbility::ISSUE_ACCESS_TOKEN->value)
+            ) {
+                $currentRefreshToken->delete();
+            }
+        }
+
+        // Clear refresh token cookies
+
+        $cookie = cookie()->forget(
+            'refresh_token',
+            '/',
+            null,
+        );
+
+        return $this->successResponse(
+            [],
+            'Successfully logged out.',
+        )->withCookie($cookie);
     }
 }

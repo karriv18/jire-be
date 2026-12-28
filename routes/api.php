@@ -18,9 +18,13 @@ Route::middleware('auth:sanctum')->get('/test-auth', function (Request $request)
 });
 
 Route::prefix('auth')->group(function () {
-    Route::post('/login', [EmployeeController::class, 'login'])->name('login');
+    Route::post('/login', [AuthenticationController::class, 'login'])->name('login');
     Route::post('/signup', [EmployeeController::class, 'store']);
-    Route::post('/refresh', [EmployeeController::class, 'refresh']);
+    Route::post('/refresh', [AuthenticationController::class, 'refresh']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthenticationController::class, 'logout']);
+    });
 });
 
 Route::prefix('dashboard')->group(function () {
